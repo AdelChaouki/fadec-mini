@@ -13,8 +13,7 @@ int main(void) {
     GPIOA->MODER |=  (1u << 10);
 
     SysTick_Config(SystemCoreClock / 1000);
-    uint32_t delayAppuyer = 1000 / (2*SystemCoreClock);
-    uint32_t delayNonAppueyr = 1000 / (2*SystemCoreClock);
+    
     uint32_t last = 0;
     while (1) {
         if((GPIOC->IDR & (1u<<13)) == 0){
