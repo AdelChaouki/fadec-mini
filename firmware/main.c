@@ -1,5 +1,5 @@
 #include "stm32f4xx.h"
-
+#include "uart.h"
 volatile uint32_t ms = 0;
 
 void SysTick_Handler(void){ms++;}
@@ -15,6 +15,9 @@ int main(void) {
     SysTick_Config(SystemCoreClock / 1000);
     
     uint32_t last = 0;
+    uint32_t last_print = 0;
+    uart_init();        
+
     while (1) {
         if((GPIOC->IDR & (1u<<13)) == 0){
             if(ms - last >= 500){
@@ -28,5 +31,10 @@ int main(void) {
                 GPIOA->ODR ^= (1u<<5);
             }
         }
+        if (ms - last_print >= 1000){
+                uart_puts("Hello Adel\r\n");
+                last_print = ms;
+        }
+        
     }
 }
