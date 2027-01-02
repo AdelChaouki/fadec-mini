@@ -3,7 +3,11 @@
     "configurations": [
         {
             "name": "STM32F446",
-            "includePath": ["${workspaceFolder}", "${workspaceFolder}/vendor"],
+            "includePath": [
+                "${workspaceFolder}/src",
+                "${workspaceFolder}/firmware",
+                "${workspaceFolder}/firmware/vendor"
+            ],
             "defines": ["STM32F446xx"],
             "compilerPath": "C:/msys64/ucrt64/bin/arm-none-eabi-gcc.exe",
             "compilerArgs": ["-mcpu=cortex-m4", "-mthumb", "-mfpu=fpv4-sp-d16", "-mfloat-abi=hard"],
